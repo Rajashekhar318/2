@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    background: #f1f5f9;
+}
+
+/* NAVBAR */
+.navbar {
+    background: navy;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    min-height: 87vh;
+    display: flex;
+    flex:1;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FORM */
+.form {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.form button {
+    width: 100%;
+    padding: 10px;
+    background: navy;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.form p {
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* DASHBOARD */
+.form h3 {
+    margin-top: 20px;
+}
+
+.student {
+    background: #eee;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+.footer {
+    background: navy;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+
+}
