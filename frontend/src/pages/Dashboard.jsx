@@ -1,47 +1,116 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
-  const [students, setStudents] = useState([]);
-  const navigate = useNavigate();
 
-  useEffect(() => {
-    const getStudents = async () => {
-      try {
-        const response = await fetch("http://localhost:5000/api/students");
+    const [students, setStudents] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
-        const data = await response.json();
+    useEffect(() => {
 
-        setStudents(data);
-      } catch (error) {
-        alert("Backend Connection Failed");
-      }
+        const fetchStudents = async () => {
+
+            // const token = localStorage.getItem("token");
+
+            // if (!token) {
+            //     navigate("/login");
+            //     return;
+            // }
+
+            try {
+                const response = await fetch(
+                    "http://localhost:5000/api/students",
+                    {
+                        method: "GET",
+                        // headers: {
+                        //     Authorization: `Bearer ${token}`
+                        // }
+                    }
+                );
+
+                // if (response.status === 401) {
+                //     localStorage.removeItem("token");
+                //     navigate("/login");
+                //     return;
+                // }
+
+                const data = await response.json();
+
+                console.log("API DATA:", data);
+
+                if (response.ok) {
+                    setStudents(data.students || []);
+                } else {
+                    alert("Failed to load students");
+                }
+
+            } catch (error) {
+                console.log("Fetch Error:", error);
+                alert("Backend connection failed");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchStudents();
+
+    }, [navigate]);
+
+    const handleLogout = () => {
+        // localStorage.removeItem("token");
+        localStorage.removeItem("isLoggedIn");
+        navigate("/login");
     };
 
-    getStudents();
-  }, []);
+    return (
+        <div className="dashboard">
 
-  const handleLogout = () => {
-    navigate("/login");
-  };
+            <h1>Student Dashboard</h1>
 
-  return (
-    <div className="container">
-      <div className="form">
-        <h2>Dashboard</h2>
+            <button className="logout-btn" onClick={handleLogout}>
+                Logout
+            </button>
 
-        <button onClick={handleLogout}>Logout</button>
+            <div className="student-card">
 
-        <h3>Registered Students</h3>
+                <h2>Student List</h2>
 
-        {students.map((student) => (
-          <div className="student" key={student._id}>
-            <p>{student.name}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+                {loading ? (
+                    <p>Loading students...</p>
+                ) : students.length === 0 ? (
+                    <p>No students found</p>
+                ) : (
+
+                    <table className="student-table">
+
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                                <th>Roll</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {students.map((student) => (
+                                <tr key={student._id}>
+                                    <td>{student.name}</td>
+                                    <td>{student.email}</td>
+                                    <td>{student.course}</td>
+                                    <td>{student.roll}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+
+                    </table>
+                )}
+
+            </div>
+
+        </div>
+    );
 }
 
 export default Dashboard;

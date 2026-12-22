@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import "./App.css";
 
@@ -17,11 +18,17 @@ function App() {
             <Navbar />
 
             <Routes>
-                <Route path="/" element={<Register />} />
-                <Route path="/register" element={<Register/>}/>
-                <Route path="/login" element={<Login/>}/>
-                <Route path="/dashboard" element={<Dashboard/>}/>
 
+                <Route path="/" element={<Register />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/login" element={<Login />} />
+
+                <Route element={<ProtectedRoute />}>
+                    <Route
+                        path="/dashboard"
+                        element={<Dashboard />}
+                    />
+                </Route>
 
             </Routes>
 
